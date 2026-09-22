@@ -24,7 +24,6 @@ Route::get('/watches', [WatchController::class, 'index']);
 - No incluir HTML ni elementos visuales.
 - Validar siempre los datos recibidos de formularios.
 - No dejar `dd()` o `dump()` en la versión final.
-- Los datos enviados a una vista deben agruparse en un único arreglo asociativo, por ejemplo `viewData`.
 - Los controladores administrativos deben ser independientes de los controladores del usuario final.
 
 ---
