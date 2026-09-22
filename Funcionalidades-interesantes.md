@@ -1,6 +1,6 @@
 # Funcionalidades interesantes
 
-Además de las operaciones tradicionales de creación, lectura, actualización y eliminación (CRUD), la aplicación Tienda de Relojes cuenta con las siguientes funcionalidades:
+Además de las operaciones tradicionales de creación, lectura, actualización y eliminación (CRUD), la aplicación Sync cuenta con las siguientes funcionalidades:
 
 ## 1. Búsqueda de relojes
 
