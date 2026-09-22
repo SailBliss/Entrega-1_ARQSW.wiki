@@ -2,8 +2,13 @@
 
 ## 1. Logo del equipo
 
-<img width="1254" height="1254" alt="ChatGPT Image 22 sept 2026, 11_55_41" src="https://github.com/user-attachments/assets/a0006de2-2e7b-48ec-a6b3-9068ff04e3ac" />
-
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/a0006de2-2e7b-48ec-a6b3-9068ff04e3ac"
+    alt="Logo del equipo"
+    width="500"
+  />
+</p>
 
 ## 2. Modelo verbal definitivo
 
@@ -27,7 +32,13 @@ El principal beneficio de Sync es centralizar en una sola aplicación el proceso
 
 ## 3. Diagrama de clases
 
-<img width="1751" height="1630" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/cb2ed156-9576-45e8-8cef-bab59b1fe091" />
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/cb2ed156-9576-45e8-8cef-bab59b1fe091"
+    alt="Diagrama de clases"
+    width="1000"
+  />
+</p>
 
 ## 4. Diagrama de arquitectura MVC
 
