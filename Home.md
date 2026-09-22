@@ -1,6 +1,6 @@
-# Tienda de Relojes
+# Sync
 
-Tienda de Relojes es una aplicación web desarrollada en Laravel 12 para la gestión y compra de relojes.
+Sync es una aplicación web desarrollada en Laravel 12 para la gestión y compra de relojes.
 
 ## Integrantes
 
