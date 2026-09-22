@@ -1,53 +1,55 @@
 # Funcionalidades interesantes
 
-Además de las operaciones tradicionales de creación, lectura, actualización y eliminación (CRUD), la aplicación Sync cuenta con las siguientes funcionalidades:
+Además de las operaciones tradicionales CRUD, Sync cuenta con las siguientes funcionalidades:
 
 ## 1. Búsqueda de relojes
 
-El usuario puede buscar relojes dentro del catálogo mediante un término de búsqueda. El sistema realiza la búsqueda teniendo en cuenta el nombre, la marca y la descripción de cada reloj.
+El usuario puede buscar relojes del catálogo utilizando un término de búsqueda. La búsqueda se realiza sobre el nombre, la marca y la descripción de los productos.
 
-Esto permite encontrar productos específicos sin necesidad de recorrer manualmente todo el catálogo.
+**Implementación principal:**  
+`app/Models/Watch.php` — línea 14
 
-**Estado:** Implementada.  
-**Archivos de implementación:** se actualizarán con la versión final del proyecto.  
-**Línea exacta:** pendiente de actualizar cuando se cierre el código.
+El controlador utiliza esta búsqueda para obtener los productos que coinciden con el término ingresado.
+
+`app/Http/Controllers/WatchController.php` — línea 11
 
 ---
 
 ## 2. Lista de deseos personalizada
 
-Los usuarios autenticados pueden agregar relojes a una lista de deseos personal y eliminarlos posteriormente.
+Los usuarios autenticados pueden consultar su lista de deseos, agregar relojes y eliminarlos posteriormente. Cada lista de deseos pertenece únicamente al usuario autenticado.
 
-La información de la lista de deseos pertenece al usuario autenticado, por lo que cada usuario únicamente puede consultar y modificar sus propios productos guardados.
+**Implementación principal:**  
+`app/Http/Controllers/WishlistController.php` — línea 12
 
-**Estado:** Implementada.  
-**Archivos de implementación:** se actualizarán con la versión final del proyecto.  
-**Línea exacta:** pendiente de actualizar cuando se cierre el código.
+- Consultar lista: línea 12
+- Agregar reloj: línea 21
+- Eliminar reloj: línea 28
 
 ---
 
 ## 3. Carrito de compras con control de inventario
 
-Los usuarios autenticados pueden agregar relojes al carrito, seleccionar cantidades, eliminar productos y vaciar completamente el carrito.
+Los usuarios autenticados pueden agregar relojes al carrito y seleccionar cantidades. El sistema valida el inventario disponible y evita agregar cantidades superiores al stock existente.
 
-El sistema verifica el inventario disponible antes de agregar productos y evita que la cantidad almacenada en el carrito supere el stock disponible de un reloj.
+También permite eliminar productos y vaciar completamente el carrito.
 
-Además, cada usuario cuenta con un carrito independiente.
+**Implementación principal:**  
+`app/Http/Controllers/CartController.php` — línea 27
 
-**Estado:** Implementada.  
-**Archivos de implementación:** se actualizarán con la versión final del proyecto.  
-**Línea exacta:** pendiente de actualizar cuando se cierre el código.
+La validación de productos agotados comienza en la línea 34 y el límite de cantidad según el stock disponible se aplica en la línea 38.
 
 ---
 
-## 4. Proceso de compra con actualización automática de stock
+## 4. Proceso de compra y actualización automática del inventario
 
-El sistema permite convertir los productos del carrito en un pedido.
+El sistema permite convertir el carrito del usuario en un pedido.
 
-Antes de finalizar la compra se vuelve a comprobar el inventario disponible. Si existe stock suficiente, el sistema crea el pedido, registra sus productos, descuenta automáticamente las unidades compradas del inventario y vacía el carrito.
+Durante el proceso de compra se verifica nuevamente el inventario disponible, se crea el pedido, se registran sus productos, se descuentan automáticamente las unidades compradas del stock y finalmente se vacía el carrito.
 
-El proceso de compra se realiza mediante una transacción para evitar que una compra quede registrada parcialmente si ocurre un error.
+La operación se realiza dentro de una transacción de base de datos para evitar que una compra quede registrada parcialmente en caso de error.
 
-**Estado:** Implementada.  
-**Archivos de implementación:** se actualizarán con la versión final del proyecto.  
-**Línea exacta:** pendiente de actualizar cuando se cierre el código.
+**Implementación principal:**  
+`app/Http/Controllers/CartController.php` — línea 62
+
+La transacción comienza en la línea 66, la validación de inventario en la línea 73, la creación del pedido en la línea 81 y la disminución del stock en la línea 89.
