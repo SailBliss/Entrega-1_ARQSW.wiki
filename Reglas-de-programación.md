@@ -1,6 +1,6 @@
 # Reglas de programación
 
-Estas reglas deben seguirse en todo el proyecto **Tienda Relojes** para mantener una arquitectura MVC consistente.
+Estas reglas deben seguirse en todo el proyecto **Sync** para mantener una arquitectura MVC consistente.
 
 ## Rutas
 
