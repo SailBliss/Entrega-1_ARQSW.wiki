@@ -27,7 +27,7 @@ El principal beneficio de Sync es centralizar en una sola aplicación el proceso
 
 ## 3. Diagrama de clases
 
-[DIAGRAMA AQUÍ]
+<img width="1751" height="1630" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/cb2ed156-9576-45e8-8cef-bab59b1fe091" />
 
 ## 4. Diagrama de arquitectura MVC
 
