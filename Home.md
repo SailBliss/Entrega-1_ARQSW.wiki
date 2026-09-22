@@ -4,7 +4,7 @@ Tienda de Relojes es una aplicación web desarrollada en Laravel 12 para la gest
 
 ## Integrantes
 
-- Nicolas
+- Nicolas Ortiz Álvarez
 - Miguel Angel Rendon
 - Isabela Ruiz de la Ossa
 
