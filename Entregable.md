@@ -45,7 +45,7 @@ El principal beneficio de Sync es centralizar en una sola aplicación el proceso
 <p align="center">
   <img
     src="https://github.com/user-attachments/assets/1e9b2e90-3936-45e8-b2e0-9dc31f8807d2"
-    alt="Diagrama de clases"
+    alt="Diagrama de arquitectura MVC"
     width="1000"
   />
 </p>
