@@ -7,11 +7,11 @@ Además de las operaciones tradicionales CRUD, Sync cuenta con las siguientes fu
 El usuario puede buscar relojes del catálogo utilizando un término de búsqueda. La búsqueda se realiza sobre el nombre, la marca y la descripción de los productos.
 
 **Implementación principal:**  
-`app/Models/Watch.php` — línea 32
+[Watch::scopeSearch()](https://github.com/SailBliss/Entrega-1_ARQSW/blob/6faa00c1b8a50ed71645f7924fecfd8cb396bc19/app/Models/Watch.php#L37)
 
 El controlador utiliza esta búsqueda para obtener los productos que coinciden con el término ingresado.
 
-`app/Http/Controllers/WatchController.php` — línea 13
+[WatchController::index()](https://github.com/SailBliss/Entrega-1_ARQSW/blob/6faa00c1b8a50ed71645f7924fecfd8cb396bc19/app/Http/Controllers/WatchController.php#L13)
 
 ---
 
@@ -20,11 +20,9 @@ El controlador utiliza esta búsqueda para obtener los productos que coinciden c
 Los usuarios autenticados pueden consultar su lista de deseos, agregar relojes y eliminarlos posteriormente. Cada lista de deseos pertenece únicamente al usuario autenticado.
 
 **Implementación principal:**  
-`app/Http/Controllers/WishlistController.php` — línea 14
-
-- Consultar lista: línea 14
-- Agregar reloj: línea 23
-- Eliminar reloj: línea 30
+- [Consultar lista](https://github.com/SailBliss/Entrega-1_ARQSW/blob/6faa00c1b8a50ed71645f7924fecfd8cb396bc19/app/Http/Controllers/WishlistController.php#L14)
+- [Agregar reloj](https://github.com/SailBliss/Entrega-1_ARQSW/blob/6faa00c1b8a50ed71645f7924fecfd8cb396bc19/app/Http/Controllers/WishlistController.php#L23)
+- [Eliminar reloj](https://github.com/SailBliss/Entrega-1_ARQSW/blob/6faa00c1b8a50ed71645f7924fecfd8cb396bc19/app/Http/Controllers/WishlistController.php#L30)
 
 ---
 
@@ -35,9 +33,9 @@ Los usuarios autenticados pueden agregar relojes al carrito y seleccionar cantid
 También permite eliminar productos y vaciar completamente el carrito.
 
 **Implementación principal:**  
-`app/Http/Controllers/CartController.php` — línea 29
+[CartController::add()](https://github.com/SailBliss/Entrega-1_ARQSW/blob/6faa00c1b8a50ed71645f7924fecfd8cb396bc19/app/Http/Controllers/CartController.php#L47)
 
-La validación de productos agotados comienza en la línea 36 y el límite de cantidad según el stock disponible se aplica en la línea 40.
+El método comprueba si el reloj está agotado y limita la cantidad a las existencias disponibles.
 
 ---
 
@@ -50,6 +48,6 @@ Durante el proceso de compra se verifica nuevamente el inventario disponible, se
 La operación se realiza dentro de una transacción de base de datos para evitar que una compra quede registrada parcialmente en caso de error.
 
 **Implementación principal:**  
-`app/Http/Controllers/CartController.php` — línea 64
+[CartController::checkout()](https://github.com/SailBliss/Entrega-1_ARQSW/blob/6faa00c1b8a50ed71645f7924fecfd8cb396bc19/app/Http/Controllers/CartController.php#L83)
 
-La transacción comienza en la línea 68, la validación de inventario en la línea 78, la creación del pedido en la línea 83 y la disminución del stock en la línea 91.
+Consulta [Entregable 2](Entregable-2) para conocer el obsequio, los certificados, la conversión de moneda y las preferencias de idioma.
